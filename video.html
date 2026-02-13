@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Видео</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Georgia, serif;
+background:#f5f1e6;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar{
+display:flex;
+justify-content:flex-end;
+gap:30px;
+padding:20px 50px;
+background:#4e342e;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.navbar a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+.navbar a:hover{
+color:#ffd54f;
+}
+
+/* ===== Баннер ===== */
+
+.video-banner{
+background:#fff8e1;
+padding:30px 50px;
+border-bottom:2px solid #d7ccc8;
+text-align:center;
+}
+
+.video-top{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:15px;
+}
+
+/* Іздеу ортасында */
+.video-top input{
+padding:12px;
+width:300px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+/* ===== Layout ===== */
+
+.video-layout{
+display:flex;
+gap:40px;
+padding:40px;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:180px;
+font-weight:bold;
+color:#5d4037;
+}
+
+.sidebar p{
+margin:15px 0;
+cursor:pointer;
+}
+
+/* ===== Карточкалар ===== */
+
+.audios{
+flex:1;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+transition:0.3s;
+border:1px solid #d7ccc8;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+text-align:center;
+}
+
+.card-title{
+font-weight:bold;
+color:#4e342e;
+}
+
+/* ===== MOBILE VERSION ===== */
+
+@media(max-width:900px){
+
+.video-layout{
+flex-direction:column;
+}
+
+.sidebar{
+width:100%;
+display:flex;
+gap:20px;
+justify-content:center;
+}
+
+.audios{
+grid-template-columns:repeat(2,1fr);
+}
+
+.navbar{
+justify-content:center;
+flex-wrap:wrap;
+}
+
+}
+
+@media(max-width:500px){
+
+.video-top input{
+width:90%;
+}
+
+.audios{
+grid-template-columns:1fr;
+}
+
+.card img{
+height:200px;
+}
+
+.navbar{
+gap:15px;
+padding:15px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+<a href="index.html">Басты бет</a>
+<a href="audio.html">Аудио</a>
+<a href="video.html">Видео</a>
+</div>
+
+<!-- Баннер -->
+
+<div class="video-banner">
+<div class="video-top">
+<h2>📚 Ертегілер әлемі </h2>
+
+<input type="text" placeholder="Ертегі іздеу..."
+onkeyup="searchVideo(this.value)">
+</div>
+</div>
+
+<div class="video-layout">
+
+<!-- Sidebar -->
+<div class="sidebar">
+<p onclick="filterGenre('all')">Барлығы</p>
+<p onclick="filterGenre('мультфильм')">Мультфильм</p>
+<p onclick="filterGenre('ертегі')">Ертегі</p>
+</div>
+
+<!-- Карточкалар -->
+<div class="audios">
+
+<!-- 1 -->
+<div class="card" data-title="бакыт кус" data-genre="мультфильм"
+onclick="openYoutube('GoCNnRgst-x')">
+<img src="images/bakytkus.jpg">
+<div class="card-content">
+<div class="card-title">Бақыт құсы</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="card" data-title="ак каскыр" data-genre="мультфильм"
+onclick="openYoutube('83FLmAJZWG4')">
+<img src="images/akkaskyr.jpg">
+<div class="card-content">
+<div class="card-title">Ақ қасқыр</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="card" data-title="алдар косе" data-genre="ертегі"
+onclick="openYoutube('YOUTUBE_ID')">
+<img src="images/aldarkose.jpg">
+<div class="card-content">
+<div class="card-title">Алдар көсе</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="card" data-title="ертөстік" data-genre="ертегі"
+onclick="openYoutube('YOUTUBE_ID')">
+<img src="images/ertostik.jpg">
+<div class="card-content">
+<div class="card-title">Ер Төстік</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="card" data-title="толағай" data-genre="ертегі"
+onclick="openYoutube('YOUTUBE_ID')">
+<img src="images/tolagai.jpg">
+<div class="card-content">
+<div class="card-title">Толағай</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="card" data-title="алтын сакa" data-genre="ертегі"
+onclick="openYoutube('YOUTUBE_ID')">
+<img src="images/altynsaka.jpg">
+<div class="card-content">
+<div class="card-title">Алтын сақа</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="card" data-title="жиренше шешен" data-genre="ертегі"
+onclick="openYoutube('YOUTUBE_ID')">
+<img src="images/zhirenshe.jpg">
+<div class="card-content">
+<div class="card-title">Жиренше шешен</div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="card" data-title="жалмауыз кемпір" data-genre="ертегі"
+onclick="openYoutube('YOUTUBE_ID')">
+<img src="images/zhalmauyz.jpg">
+<div class="card-content">
+<div class="card-title">Жалмауыз кемпір</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+function openYoutube(id){
+window.open("https://www.youtube.com/watch?v=" + id, "_blank");
+}
+
+function searchVideo(text){
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+let title = card.dataset.title;
+card.style.display = title.includes(text.toLowerCase())
+? "block"
+: "none";
+});
+}
+
+function filterGenre(genre){
+let cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+if(genre=="all"){
+card.style.display="block";
+}else{
+card.style.display =
+card.dataset.genre==genre
+? "block"
+: "none";
+}
+});
+}
+
+</script>
+
+</body>
+</html>

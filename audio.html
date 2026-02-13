@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Аудиокітаптар</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Georgia', serif;
+background:#f5f1e6;
+}
+
+/* MENU */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:18px 60px;
+background:#4e342e;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#ffecb3;
+letter-spacing:2px;
+}
+
+.menu a{
+margin:0 15px;
+text-decoration:none;
+color:#f5f5f5;
+font-weight:600;
+transition:0.3s;
+}
+
+.menu a:hover{
+color:#ffcc80;
+}
+
+/* HEADER */
+.header{
+background:linear-gradient(rgba(0,0,0,0.6),
+rgba(0,0,0,0.6)),
+url("images/library-bg.jpg");
+background-size:cover;
+padding:70px;
+text-align:center;
+}
+
+.header h1{
+color:white;
+}
+
+
+/* GRID */
+.container{
+padding:40px 20px;
+max-width:1100px;
+margin:0 auto;
+}
+
+.audios{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:40px;
+padding-top:30px;
+position:relative;
+}
+
+/* Shelf line */
+.audios::after{
+content:"";
+position:absolute;
+bottom:-15px;
+left:0;
+width:100%;
+height:18px;
+background:linear-gradient(#6d4c41,#4e342e);
+border-radius:5px;
+box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* BOOK STYLE CARD */
+.card{
+width:180px;
+background:#fffdf5;
+border-radius:4px;
+box-shadow:5px 8px 20px rgba(0,0,0,0.2);
+transition:0.4s;
+border-left:8px solid #6d4c41;
+position:relative;
+}
+
+.card:hover{
+transform:translateY(-12px) rotate(-2deg);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+/* кітап spine эффект */
+.card::before{
+content:"";
+position:absolute;
+left:-8px;
+top:0;
+height:100%;
+width:8px;
+background:#4e342e;
+}
+
+/* text */
+.card-content{
+padding:10px;
+}
+
+.card-title{
+font-size:16px;
+font-weight:bold;
+color:#4e342e;
+}
+
+.quote{
+font-size:13px;
+color:#795548;
+}
+
+
+/* CARD */
+.card{
+background:#fffdf7;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+transition:0.4s;
+border:1px solid #e0d8c3;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:190px;
+object-fit:cover;
+}
+
+.card-content{
+padding:14px;
+}
+
+.card-title{
+font-size:18px;
+font-weight:700;
+margin-bottom:5px;
+color:#4e342e;
+}
+
+.quote{
+font-size:14px;
+color:#6d4c41;
+font-style:italic;
+}
+
+/* BUTTONS */
+.buttons{
+margin-top:15px;
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+justify-content:center;
+}
+
+
+.btn{
+padding:8px 14px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:13px;
+font-weight:600;
+transition:0.3s;
+}
+
+.play{
+background:#6d4c41;
+color:white;
+}
+
+.play:hover{
+background:#5d4037;
+}
+
+.stop{
+background:#c62828;
+color:white;
+}
+
+.download{
+background:#ffb300;
+color:white;
+}
+
+
+.download:hover{
+background:#fb8c00;
+transform:translateY(-2px);
+}
+
+
+body.dark{
+background:#121212;
+color:white;
+}
+
+body.dark .navbar{
+background:#1e1e1e;
+}
+
+body.dark .card{
+background:#1f1f1f;
+color:white;
+}
+
+body.dark .menu a{
+color:#ddd;
+}
+
+body.dark .header{
+background:linear-gradient(120deg,#1e1e1e,#121212);
+}
+
+@media(max-width:600px){
+
+.audios{
+grid-template-columns:1fr 1fr;
+}
+
+.card img{
+height:120px;
+}
+
+}
+.fav{
+position:absolute;
+top:10px;
+right:10px;
+font-size:22px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.fav.active{
+transform:scale(1.3);
+color:red;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-content{
+background:#fffdf5;
+padding:25px;
+border-radius:15px;
+max-width:350px;
+text-align:center;
+animation:fadeIn 0.4s;
+}
+
+.popup-img{
+width:180px;
+height:240px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+from{transform:scale(0.8); opacity:0;}
+to{transform:scale(1); opacity:1;}
+}
+.contact-footer{
+background:linear-gradient(45deg,#3e2723,#5d4037);
+padding:40px;
+text-align:center;
+color:white;
+margin-top:60px;
+}
+
+.contact-footer h2{
+margin-bottom:20px;
+}
+
+.contact-box{
+background:#fdf6ec;
+padding:20px;
+border-radius:15px;
+display:inline-block;
+}
+
+.contact-btn{
+display:inline-block;
+margin:10px;
+padding:12px 25px;
+background:#6d4c41;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.contact-btn:hover{
+background:#8d6e63;
+}
+
+.copyright{
+margin-top:20px;
+font-size:14px;
+}
+.layout{
+display:flex;
+gap:40px;
+}
+
+.genre-box{
+width:220px;
+background:#fff7ed;
+padding:20px;
+border-radius:15px;
+height:fit-content;
+}
+
+.genre-box h3{
+margin-bottom:15px;
+}
+
+.genre-box label{
+display:block;
+margin:10px 0;
+cursor:pointer;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">KITAP</div>
+
+<div class="menu">
+<a href="index.html">Басты бет</a>
+<a href="books.html">Кітаптар</a>
+<a href="audio.html">Аудио</a>
+<a href="video.html">Видео</a>
+<button onclick="toggleDark()" style="margin-left:20px;">🌙</button>
+
+</div>
+</div>
+
+<div class="header">
+<h1>Аудиокітаптар</h1>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+<input type="text" placeholder="Аудио іздеу..." 
+onkeyup="searchAudio(this.value)"
+style="padding:12px; width:260px; border-radius:10px; border:1px solid #ddd;">
+</div>
+
+<div class="container">
+    <div class="layout">
+
+<div class="genre-box">
+
+<h3>Жанр</h3>
+
+<label><input type="checkbox" value="классика" onchange="filterGenre()"> Классика</label>
+<label><input type="checkbox" value="балалар" onchange="filterGenre()"> Балалар</label>
+<label><input type="checkbox" value="поэзия" onchange="filterGenre()"> Поэзия</label>
+<label><input type="checkbox" value="тарих" onchange="filterGenre()"> Тарих</label>
+
+</div>
+
+<div class="audios">
+
+<!-- Абай жолы -->
+<div class="card" data-title="абай" data-genre="поэзия классика">
+
+<img src="images/abai.jpg">
+<audio id="audio1" src="audio/abai.mp3"></audio>
+<div class="fav" onclick="toggleFav(this)">❤️</div>
+
+<div class="card-content">
+
+<div class="card-title">Абай жолы</div>
+<div class="quote">Ғылым таппай мақтанба</div>
+
+<div class="buttons">
+<button class="btn play" onclick="playAudio('audio1')">▶ Тыңдау</button>
+<button class="btn stop" onclick="stopAudio('audio1')">⏹ Тоқтату</button>
+<a href="audio/abai.mp3" download class="btn download">⬇ Жүктеу</a>
+</div>
+
+<div class="description" style="display:none;">
+"Абай жолы" — Мұхтар Әуезовтің әлемге әйгілі тарихи романы.
+</div>
+
+</div>
+</div>
+
+
+<!-- Көшпенділер -->
+<div class="card" data-title="көшпенділер" data-genre="тарих">
+
+<img src="images/koshpendiler.jpg">
+<audio id="audio2" src="audio/koshpendiler.mp3"></audio>
+<div class="fav" onclick="toggleFav(this)">❤️</div>
+
+<div class="card-content">
+
+<div class="card-title">Көшпенділер</div>
+<div class="quote">Тарих — халық айнасы</div>
+
+<div class="buttons">
+<button class="btn play" onclick="playAudio('audio2')">▶ Тыңдау</button>
+<button class="btn stop" onclick="stopAudio('audio2')">⏹ Тоқтату</button>
+<a href="audio/koshpendiler.mp3" download class="btn download">⬇ Жүктеу</a>
+</div>
+
+<div class="description" style="display:none;">
+Ілияс Есенберлин тарихи романы
+</div>
+
+</div>
+</div>
+
+
+<!-- Қожа -->
+<div class="card" data-title="қожа" data-genre="балалар">
+
+<img src="images/kozha.jpg">
+<audio id="audio3" src="audio/kozha.mp3"></audio>
+<div class="fav" onclick="toggleFav(this)">❤️</div>
+
+<div class="card-content">
+
+<div class="card-title">Менің атым Қожа</div>
+<div class="quote">Балалық — бақыт кезеңі</div>
+
+<div class="buttons">
+<button class="btn play" onclick="playAudio('audio3')">▶ Тыңдау</button>
+<button class="btn stop" onclick="stopAudio('audio3')">⏹ Тоқтату</button>
+<a href="audio/kozha.mp3" download class="btn download">⬇ Жүктеу</a>
+</div>
+
+<div class="description" style="display:none;">
+Бердібек Соқпақбаев шығармасы
+</div>
+
+</div>
+</div>
+
+
+<!-- Ертегілер -->
+<div class="card" data-title="ертегі" data-genre="балалар">
+
+<img src="images/ertegiler.jpg">
+<audio id="audio4" src="audio/ertegiler.mp3"></audio>
+<div class="fav" onclick="toggleFav(this)">❤️</div>
+
+<div class="card-content">
+
+<div class="card-title">Қазақ ертегілері</div>
+<div class="quote">Ертегі — тәрбиенің бастауы</div>
+
+<div class="buttons">
+<button class="btn play" onclick="playAudio('audio4')">▶ Тыңдау</button>
+<button class="btn stop" onclick="stopAudio('audio4')">⏹ Тоқтату</button>
+<a href="audio/ertegiler.mp3" download class="btn download">⬇ Жүктеу</a>
+</div>
+
+<div class="description" style="display:none;">
+Қазақ халық ертегілері
+</div>
+
+</div>
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+function playAudio(id){
+
+let audios = document.querySelectorAll("audio");
+
+audios.forEach(audio=>{
+audio.pause();
+audio.currentTime = 0;
+});
+
+let selected = document.getElementById(id);
+selected.play();
+
+}
+
+function stopAudio(id){
+let audio = document.getElementById(id);
+audio.pause();
+audio.currentTime = 0;
+}
+
+function searchAudio(text){
+
+text = text.toLowerCase();
+
+document.querySelectorAll(".card").forEach(card=>{
+let title = card.dataset.title;
+
+card.style.display =
+title.includes(text) ? "block" : "none";
+});
+
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+function toggleFav(el){
+
+el.classList.toggle("active");
+
+let book = el.closest(".card").dataset.title;
+
+let favs = JSON.parse(localStorage.getItem("favorites")) || [];
+
+if(favs.includes(book)){
+favs = favs.filter(item => item !== book);
+}else{
+favs.push(book);
+}
+
+localStorage.setItem("favorites", JSON.stringify(favs));
+}
+
+document.querySelectorAll(".card").forEach(card=>{
+
+card.addEventListener("click",(e)=>{
+
+if(e.target.classList.contains("btn")) return;
+if(e.target.classList.contains("fav")) return;
+
+let title = card.querySelector(".card-title").textContent;
+let text = card.querySelector(".description").textContent;
+let img = card.querySelector("img").src;
+let audio = card.querySelector("audio").id;
+
+document.getElementById("popup-title").textContent = title;
+document.getElementById("popup-text").textContent = text;
+document.getElementById("popup-img").src = img;
+
+document.getElementById("popup-play").onclick = ()=>{
+playAudio(audio);
+};
+
+document.getElementById("popup").style.display="flex";
+
+});
+
+});
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+
+<div id="popup" class="popup" style="display:none;">
+  <div class="popup-content">
+
+    <img id="popup-img" class="popup-img">
+
+    <h2 id="popup-title"></h2>
+
+    <p id="popup-text"></p>
+
+    <button id="popup-play" class="btn play">▶ Тыңдау</button>
+    <button onclick="closePopup()" class="btn stop">Жабу</button>
+
+  </div>
+</div>
+
+
+<footer class="contact-footer">
+
+<h2>📞 Байланыс</h2>
+
+<div class="contact-box">
+
+<a href="https://wa.me/77478921249" target="_blank" class="contact-btn">
+📱 WhatsApp
+</a>
+
+<a href="mailto:gulbakhibasova@gmail.com" class="contact-btn">
+📧 Email
+</a>
+
+</div>
+
+<p class="copyright">
+© 2026 KITAP Platform
+</p>
+
+</footer>
+
+
+
+</body>
+</html>
